@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Beauté · Nails, lashes and brows in Dublin 8 (concept by MCHINE)</title>
+  <meta name="description" content="A design concept for La Beauté, the nail, lash and brow salon on Chancery Lane, Dublin 8: the salon presented as a deck of living scenes.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e6ddd2">
+  <script>
+    /* before first paint: entrances wait for the engine; motion follows the visitor's choice */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var m = localStorage.getItem("deck-motion");
+        if (m === "off" || (!m && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("motion-off");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="image" fetchpriority="high"
+    imagesrcset="media/cover-sm.webp 720w, media/cover-lg.webp 1080w"
+    imagesizes="(min-width: 900px) 52vw, 100vw">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..600&display=swap">
+  <link rel="stylesheet" href="engine/deck.css?v=0.4">
+  <link rel="stylesheet" href="engine/kit.css?v=0.4">
+  <link rel="stylesheet" href="site/labeaute.css?v=0.4">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BeautySalon",
+      "name": "La Beauté",
+      "url": "https://labeaute.ie",
+      "telephone": "+35315757494",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "16a Chancery Lane, Chancery Court",
+        "addressLocality": "Dublin",
+        "postalCode": "D08 DX51",
+        "addressCountry": "IE"
+      },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "20:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:30", "closes": "18:00" }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.6a8.4 8.4 0 0 0-7.2 12.7L3.6 20.4l4.2-1.1A8.4 8.4 0 1 0 12 3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.3 8.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .5.4.8 1.2 1.6 2.1 2 .2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .5-.3 1.2-.8 1.5-.6.3-1.4.4-3.2-.5-2-1-3.4-3.1-3.6-3.7-.3-.7-.3-1.3 0-1.9z" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.4-6-6.4-10.9a6.4 6.4 0 0 1 12.8 0C18.4 15 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.7 3.8h2.5l1.3 3.8-1.9 1.3a10.6 10.6 0 0 0 6.5 6.5l1.3-1.9 3.8 1.3v2.5a1.9 1.9 0 0 1-2.1 1.9A15.8 15.8 0 0 1 4.8 5.9a1.9 1.9 0 0 1 1.9-2.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.6" cy="7.4" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-ne" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-e" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5V6.6a2 2 0 0 0-2-2H6.6a2 2 0 0 0-2 2v6.9a2 2 0 0 0 2 2h1.9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 10 10"><path d="M2 3.6l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to the salon</a>
+
+  <header class="bar">
+    <a class="wordmark" href="#home" aria-label="La Beauté, back to the start">La <em>Beauté</em></a>
+    <a class="idx" href="#contents" data-index-open aria-haspopup="dialog" aria-controls="index" aria-expanded="false">
+      <i class="idx-sw" data-idx-sw aria-hidden="true"></i>
+      <span class="idx-n" data-idx-n>01/08</span>
+      <span class="idx-l" data-idx-l>La Beauté</span>
+      <svg aria-hidden="true"><use href="#i-chev"/></svg>
+      <span class="sr-only">: open the contents</span>
+    </a>
+    <a class="bar-wa" href="https://wa.me/35315757494" target="_blank" rel="noopener" aria-label="Message La Beauté on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+    <a class="bar-book" href="https://labeaute.ie/booking-page/" target="_blank" rel="noopener">Book <i aria-hidden="true">→</i><span class="sr-only"> an appointment (opens labeaute.ie)</span></a>
+  </header>
+
+  <main id="main" class="deck" data-deck>
+
+    <!-- 01 · Cover -->
+    <section class="card t-cover" id="home" data-label="La Beauté" aria-labelledby="h-home">
+      <div class="card-tab"><span>01 · <b>Dublin 8</b></span><span class="live" data-live><i></i><span data-live-text>Mon – Sat</span></span></div>
+      <div class="scene cover">
+        <h1 class="mast" id="h-home" tabindex="-1" data-mask>La <em>Beauté</em><span class="sr-only">: nails, lashes and brows in Dublin 8</span></h1>
+        <figure class="ph" data-vt>
+          <img
+            src="media/cover-sm.webp"
+            srcset="media/cover-sm.webp 720w, media/cover-lg.webp 1080w"
+            sizes="(min-width: 900px) 52vw, 100vw"
+            alt="Hands with dark nail art and gold rings, resting on white fur"
+            fetchpriority="high" decoding="async" class="kb amb" style="--op: 50% 50%">
+          <video class="kb amb" data-src-sm="media/cover-sm.av1.webm media/cover-sm.mp4" data-src-lg="media/cover-lg.av1.webm media/cover-lg.mp4" muted loop playsinline preload="none"></video>
+          <i class="gloss amb"></i>
+          <div class="mq mq-photo" data-marquee aria-hidden="true">
+            <div class="mq-track"><span>Gel extensions</span><i class="mq-sw" style="--sw:#6b0e1b"></i><span>BIAB</span><i class="mq-sw" style="--sw:#f3bcb2"></i><span>Acrigel</span><i class="mq-sw" style="--sw:#d3ae72"></i><span>Lash lift</span><i class="mq-sw" style="--sw:#151011"></i><span>Brow tint</span><i class="mq-sw" style="--sw:#e3d2bf"></i><span>Waxing</span><i class="mq-sw" style="--sw:#edd2cd"></i><span>Gift cards</span><i class="mq-sw" style="--sw:#4c111b"></i></div>
+          </div>
+        </figure>
+        <div class="cover-copy">
+          <p class="lede rise" style="--d:2"><span aria-hidden="true">Your <em data-rotate="nails|lashes|brows">nails</em>, in the heart of Dublin.</span><span class="sr-only">Nails, lashes and brows in the heart of Dublin.</span></p>
+          <p class="proof meta rise" style="--d:3">
+            <span class="stars" style="--fill:96%" aria-hidden="true">★★★★★</span>
+            <span>4.8 / 5 · 415 reviews</span>
+            <span class="p3">Walk-ins welcome</span>
+          </p>
+          <a class="roll is-solid cover-book rise" style="--d:4" data-roll data-magnet href="https://labeaute.ie/booking-page/" target="_blank" rel="noopener"><span class="roll-t">Book an appointment</span><i class="roll-i" aria-hidden="true"><svg><use href="#i-e"/></svg></i><span class="sr-only"> (opens labeaute.ie)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Nails -->
+    <section class="card t-nails" id="nails" data-label="Nails" data-cta="Book your nails" aria-labelledby="h-nails">
+      <div class="card-tab"><span>02 · <b>Nails</b></span><span>Gel · Acrigel · BIAB · Toes</span></div>
+      <div class="scene split">
+        <figure class="ph reveal" data-vt>
+          <img
+            src="media/nails-sm.webp"
+            srcset="media/nails-sm.webp 720w, media/nails-lg.webp 1080w"
+            sizes="(min-width: 900px) 52vw, 100vw"
+            alt="A nail technician in pink gloves shaping a client's nails"
+            loading="lazy" decoding="async" class="kb amb" style="--op: 50% 45%">
+          <video class="kb amb" data-src-sm="media/nails-sm.av1.webm media/nails-sm.mp4" data-src-lg="media/nails-lg.av1.webm media/nails-lg.mp4" muted loop playsinline preload="none"></video>
+          <i class="gloss amb"></i>
+        </figure>
+        <div class="copy">
+          <div class="fan" aria-hidden="true">
+            <i style="--k:-2; --sw:#6b0e1b"></i><i style="--k:-1; --sw:#f3bcb2"></i><i style="--k:0; --sw:#e3d2bf"></i><i style="--k:1; --sw:#151011"></i><i style="--k:2; --sw:#d3ae72"></i>
+          </div>
+          <h2 class="h2" id="h-nails" tabindex="-1" data-mask>Shape, colour, <em>staying power.</em></h2>
+          <ol class="flow rise" style="--d:1" data-flow data-interval="3200" aria-label="The nail menu, by part">
+            <li><button type="button" class="flow-row" data-sheet="nails" data-sheet-target="#n-gel" style="--sw:#d3ae72">
+              <span class="flow-n">01</span><span class="flow-t">Gel extensions</span><span class="flow-meta">Full set · refills</span>
+              <span class="flow-band" aria-hidden="true"><span class="flow-track">Gel extensions <i></i> French <i></i> long <i></i> ombré <i></i> refills <i></i> glossy for two to three weeks <i></i></span></span>
+              <i class="flow-bar" aria-hidden="true"></i><span class="sr-only">, open the nail menu here</span>
+            </button></li>
+            <li><button type="button" class="flow-row" data-sheet="nails" data-sheet-target="#n-acrigel" style="--sw:#151011">
+              <span class="flow-n">02</span><span class="flow-t">Acrigel</span><span class="flow-meta">Full set · refills</span>
+              <span class="flow-band" aria-hidden="true"><span class="flow-track">Acrigel <i></i> strong <i></i> any length <i></i> any shape <i></i> a refill every two to three weeks <i></i></span></span>
+              <i class="flow-bar" aria-hidden="true"></i><span class="sr-only">, open the nail menu here</span>
+            </button></li>
+            <li><button type="button" class="flow-row" data-sheet="nails" data-sheet-target="#n-biab" style="--sw:#e3d2bf">
+              <span class="flow-n">03</span><span class="flow-t">BIAB</span><span class="flow-meta">Your own nails</span>
+              <span class="flow-band" aria-hidden="true"><span class="flow-track">BIAB <i></i> builder gel <i></i> on your own nails <i></i> French <i></i> ombré <i></i></span></span>
+              <i class="flow-bar" aria-hidden="true"></i><span class="sr-only">, open the nail menu here</span>
+            </button></li>
+            <li><button type="button" class="flow-row" data-sheet="nails" data-sheet-target="#n-toes" style="--sw:#f3bcb2">
+              <span class="flow-n">04</span><span class="flow-t">Toes &amp; pedicure</span><span class="flow-meta">Spa · mini</span>
+              <span class="flow-band" aria-hidden="true"><span class="flow-track">Toes <i></i> spa pedicure <i></i> mini pedicure <i></i> gel polish <i></i></span></span>
+              <i class="flow-bar" aria-hidden="true"></i><span class="sr-only">, open the nail menu here</span>
+            </button></li>
+          </ol>
+          <div class="acts rise" style="--d:2"><a class="roll" data-roll data-magnet href="#menu-nails" data-sheet="nails"><span class="roll-t">See the full nail menu</span><i class="roll-i" aria-hidden="true"><svg><use href="#i-ne"/></svg></i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Lashes -->
+    <section class="card t-lashes" id="lashes" data-label="Lashes" data-cta="Book your lashes" aria-labelledby="h-lashes">
+      <div class="card-tab"><span>03 · <b>Lashes</b></span><span>Extensions · Lift · Tint</span></div>
+      <div class="scene cine">
+        <figure class="ph" data-vt>
+          <picture>
+            <source media="(max-width: 899px)" srcset="media/lashes-sm.webp 720w" sizes="100vw">
+            <img
+              src="media/lashes-lg.webp"
+              srcset="media/lashes-lg.webp 1600w"
+              sizes="100vw"
+              alt="Eyelash extensions being placed, close up"
+              loading="lazy" decoding="async" class="kb amb" style="--op: 50% 50%; --kb-o: 50% 50%">
+          </picture>
+          <video class="kb amb" data-src-sm="media/lashes-sm.av1.webm media/lashes-sm.mp4" data-src-lg="media/lashes-lg.av1.webm media/lashes-lg.mp4" muted loop playsinline preload="none"></video>
+          <i class="gloss amb"></i>
+        </figure>
+        <div class="copy">
+          <h2 class="h2" id="h-lashes" tabindex="-1" data-mask>Lashes, <em>without the mascara.</em></h2>
+          <div class="seg rise" style="--d:1" data-seg data-interval="3600">
+            <div class="seg-tabs" role="tablist" aria-label="Lash treatments">
+              <button type="button" role="tab" id="lt-1" aria-controls="lp-1" aria-selected="true">Extensions</button>
+              <button type="button" role="tab" id="lt-2" aria-controls="lp-2" aria-selected="false" tabindex="-1">Lash lift</button>
+              <button type="button" role="tab" id="lt-3" aria-controls="lp-3" aria-selected="false" tabindex="-1">Lash tint</button>
+              <i class="seg-pill" aria-hidden="true"></i>
+            </div>
+            <div class="seg-panels">
+              <p role="tabpanel" id="lp-1" aria-labelledby="lt-1" class="is-on">Placed lash by lash, for a natural or a dramatic look.</p>
+              <p role="tabpanel" id="lp-2" aria-labelledby="lt-2">Lifts and curls the lashes you already have.</p>
+              <p role="tabpanel" id="lp-3" aria-labelledby="lt-3">Darker lashes, so the mascara can stay at home.</p>
+            </div>
+          </div>
+          <div class="acts rise" style="--d:2"><a class="roll" data-roll data-magnet href="#menu-lashes" data-sheet="lashes"><span class="roll-t">See the lash menu</span><i class="roll-i" aria-hidden="true"><svg><use href="#i-ne"/></svg></i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Brows & wax -->
+    <section class="card t-brows" id="brows" data-label="Brows & wax" data-cta="Book brows or wax" aria-labelledby="h-brows">
+      <div class="card-tab"><span>04 · <b>Brows &amp; wax</b></span><span>Shape · Tint · Wax</span></div>
+      <div class="scene arch">
+        <div class="copy">
+          <svg class="brow" viewBox="0 0 170 40" aria-hidden="true"><path pathLength="1" d="M4 34 C 40 8, 104 2, 166 22"/></svg>
+          <h2 class="h2" id="h-brows" tabindex="-1" data-mask>Brows, framed. <em>Skin, smooth.</em></h2>
+          <p class="body rise p2" style="--d:1">Brow wax and tint to shape and define, and gentle waxing for the lip, the chin and the side of the face.</p>
+          <div class="acts rise" style="--d:2"><a class="roll" data-roll data-magnet href="#menu-brows" data-sheet="brows"><span class="roll-t">See brows &amp; wax</span><i class="roll-i" aria-hidden="true"><svg><use href="#i-ne"/></svg></i></a></div>
+        </div>
+        <div class="archwrap" data-curve="Eyebrow wax · Eyebrow tint · Lip wax · Chin wax · Side face wax · ">
+          <figure class="ph archframe reveal" data-vt>
+            <img
+              src="https://images.unsplash.com/photo-1498843053639-170ff2122f35?auto=format&fit=max&q=68&w=960"
+              srcset="https://images.unsplash.com/photo-1498843053639-170ff2122f35?auto=format&fit=max&q=68&w=640 640w, https://images.unsplash.com/photo-1498843053639-170ff2122f35?auto=format&fit=max&q=68&w=960 960w, https://images.unsplash.com/photo-1498843053639-170ff2122f35?auto=format&fit=max&q=68&w=1400 1400w"
+              sizes="(min-width: 900px) 38vw, 80vw"
+              alt="Milky lotion running over an open hand, on pale pink"
+              loading="lazy" decoding="async" class="kb amb" style="--op: 50% 36%">
+          </figure>
+          <svg class="curve" aria-hidden="true"><path id="arch-path" fill="none"/><text><textPath href="#arch-path"></textPath></text></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · The studio -->
+    <section class="card t-studio" id="studio" data-label="The studio" aria-labelledby="h-studio">
+      <div class="card-tab"><span>05 · <b>The studio</b></span><span>Since 2021</span></div>
+      <div class="scene studio">
+        <h2 class="h2" id="h-studio" tabindex="-1" data-mask>The studio, <em>since 2021.</em></h2>
+        <figure class="ph reveal">
+          <img
+            src="media/studio-sm.webp"
+            srcset="media/studio-sm.webp 720w, media/studio-lg.webp 1080w"
+            sizes="(min-width: 900px) 52vw, 100vw"
+            alt="A hand choosing a polish from a wall of colours"
+            loading="lazy" decoding="async" class="kb amb" style="--op: 50% 50%">
+          <video class="kb amb" data-src-sm="media/studio-sm.av1.webm media/studio-sm.mp4" data-src-lg="media/studio-lg.av1.webm media/studio-lg.mp4" muted loop playsinline preload="none"></video>
+          <i class="gloss amb"></i>
+          <figcaption>
+            <span class="seal" aria-hidden="true">
+              <svg class="seal-ring amb" viewBox="0 0 140 140"><defs><path id="seal-path" d="M70,70 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text><textPath href="#seal-path" textLength="351" lengthAdjust="spacing">415 client reviews · since 2021 · Dublin 8 · </textPath></text></svg>
+              <span class="seal-in"><b data-count="4.8" data-decimals="1">4.8</b><span class="stars" style="--fill:96%">★★★★★</span></span>
+            </span>
+            <span class="sr-only">Rated 4.8 out of 5 in 415 client reviews</span>
+          </figcaption>
+        </figure>
+        <p class="body rise p2" style="--d:1">Certified, experienced beauticians on Chancery Lane, and chairs chosen so you are comfortable for the whole appointment. Walk-ins are welcome during opening hours.</p>
+      </div>
+    </section>
+
+    <!-- 06 · Gift cards -->
+    <section class="card t-gift" id="gift" data-label="Gift cards" data-cta="Create a gift card" data-cta-href="https://labeaute.ie/dublin-nail-salon-gift-card/" aria-labelledby="h-gift">
+      <div class="card-tab"><span>06 · <b>Gift cards</b></span><span>€25 to €200</span></div>
+      <div class="scene gift">
+        <div class="gift-stage" data-tilt>
+          <figure class="ph">
+            <img
+              src="https://images.unsplash.com/photo-1759526997116-c8f4f2431869?auto=format&fit=max&q=60&w=960"
+              srcset="https://images.unsplash.com/photo-1759526997116-c8f4f2431869?auto=format&fit=max&q=60&w=640 640w, https://images.unsplash.com/photo-1759526997116-c8f4f2431869?auto=format&fit=max&q=60&w=960 960w, https://images.unsplash.com/photo-1759526997116-c8f4f2431869?auto=format&fit=max&q=60&w=1400 1400w"
+              sizes="(min-width: 900px) 52vw, 100vw"
+              alt="" loading="lazy" decoding="async" class="kb amb">
+          </figure>
+          <div class="gcard-wrap amb" aria-hidden="true">
+            <div class="gcard">
+              <span class="gc-brand">La <em>Beauté</em></span>
+              <span class="gc-kind meta">Gift card · Dublin 8</span>
+              <span class="gc-amt">€<span data-odo>50</span></span>
+              <i class="gc-sw"></i>
+              <i class="gc-glare"></i>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <h2 class="h2" id="h-gift" tabindex="-1" data-mask>A gift that <em>glows.</em></h2>
+          <p class="body rise p2" style="--d:1">Pick a design and an amount, add a message and choose the day it arrives by email. Valid for a year.</p>
+          <div class="amount rise p3" style="--d:2">
+            <label class="meta" for="gift-amount">Choose an amount</label>
+            <input class="slider" id="gift-amount" type="range" min="0" max="5" step="1" value="1" data-gift-slider aria-valuetext="€50">
+            <div class="ticks" aria-hidden="true"><span>€25</span><span>€50</span><span>€75</span><span>€100</span><span>€150</span><span>€200</span></div>
+          </div>
+          <div class="acts rise" style="--d:3"><a class="roll" data-roll data-magnet href="https://labeaute.ie/dublin-nail-salon-gift-card/" target="_blank" rel="noopener"><span class="roll-t">Create a gift card</span><i class="roll-i" aria-hidden="true"><svg><use href="#i-ne"/></svg></i><span class="sr-only"> (opens labeaute.ie)</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Academy -->
+    <section class="card t-academy" id="academy" data-label="Academy" data-cta="Explore the courses" data-cta-href="https://labeaute.ie/academy/" aria-labelledby="h-academy">
+      <div class="card-tab"><span>07 · <b>Academy</b></span><span>Courses</span></div>
+      <div class="scene split flip">
+        <div class="copy">
+          <h2 class="h2" id="h-academy" tabindex="-1" data-mask>Learn <em data-scramble>the craft.</em></h2>
+          <p class="body rise p2" style="--d:1">Thinking about a career in beauty? La Beauté Academy runs courses for it. See them all and what each one covers.</p>
+          <div class="acts rise" style="--d:2"><a class="roll" data-roll data-magnet href="https://labeaute.ie/academy/" target="_blank" rel="noopener"><span class="roll-t">Explore the courses</span><i class="roll-i" aria-hidden="true"><svg><use href="#i-ne"/></svg></i><span class="sr-only"> (opens labeaute.ie)</span></a></div>
+        </div>
+        <div class="mq mq-outline p3" data-marquee aria-hidden="true"><div class="mq-track"><span>Learn the craft</span><i class="mq-sw" style="--sw:#6b0e1b"></i><span>La Beauté Academy</span><i class="mq-sw" style="--sw:#d3ae72"></i></div></div>
+        <figure class="ph reveal">
+          <img
+            src="media/academy-sm.webp"
+            srcset="media/academy-sm.webp 720w, media/academy-lg.webp 1080w"
+            sizes="(min-width: 900px) 52vw, 100vw"
+            alt="A lash technician at work, in black gloves"
+            loading="lazy" decoding="async" class="kb amb" style="--op: 50% 40%">
+          <video class="kb amb" data-src-sm="media/academy-sm.av1.webm media/academy-sm.mp4" data-src-lg="media/academy-lg.av1.webm media/academy-lg.mp4" muted loop playsinline preload="none"></video>
+          <i class="gloss amb"></i>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 08 · Visit -->
+    <section class="card t-visit" id="visit" data-label="Visit" aria-labelledby="h-visit">
+      <div class="card-tab"><span>08 · <b>Visit</b></span><span>Chancery Court · D08 DX51</span></div>
+      <div class="scene visit">
+        <h2 class="h2" id="h-visit" tabindex="-1" data-mask>16a Chancery Lane, <em>Dublin 8.</em></h2>
+        <div class="visit-now rise" style="--d:1">
+          <span class="live" data-live="long"><i></i><span class="sr-only" data-live-text>Open Monday to Saturday</span></span>
+          <span data-flap>MON TO SAT</span>
+        </div>
+        <div class="week rise" style="--d:2" data-week aria-hidden="true"></div>
+        <dl class="hours sr-only" aria-label="Opening hours">
+          <div data-hours-row="1,2,3,4,5"><dt>Monday to Friday</dt><dd>10:00 to 20:00</dd></div>
+          <div data-hours-row="6"><dt>Saturday</dt><dd>09:30 to 18:00</dd></div>
+          <div data-hours-row="0"><dt>Sunday</dt><dd>Closed</dd></div>
+        </dl>
+        <p class="near meta rise p3" style="--d:3">Near St Patrick's Cathedral, Temple Bar and Grafton Street</p>
+        <div class="visit-acts rise" style="--d:4">
+          <a href="https://www.google.com/maps/search/?api=1&query=La%20Beaut%C3%A9%2C%2016a%20Chancery%20Lane%2C%20Dublin%20D08%20DX51" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Directions</span><span class="sr-only"> (opens Google Maps)</span></a>
+          <a href="tel:+35315757494"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Call</span><span class="sr-only"> 01 575 7494</span></a>
+          <a href="https://wa.me/35315757494" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+          <button type="button" data-copy="16a Chancery Lane, Chancery Court, Dublin D08 DX51"><svg aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label aria-live="polite">Copy address</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-mark" aria-hidden="true">La <em>Beauté</em></p>
+    <div>
+      <p>16a Chancery Lane, Chancery Court, Dublin D08 DX51</p>
+      <p><a href="tel:+35315757494">+353 1 575 7494</a> · <a href="https://www.instagram.com/labeaute.ie/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <nav id="contents" aria-label="Contents">
+      <ul>
+        <li><a href="#home">La Beauté</a></li><li><a href="#nails">Nails</a></li><li><a href="#lashes">Lashes</a></li><li><a href="#brows">Brows &amp; wax</a></li>
+        <li><a href="#studio">The studio</a></li><li><a href="#gift">Gift cards</a></li><li><a href="#academy">Academy</a></li><li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <button class="toggle" type="button" data-motion-toggle aria-pressed="true">Motion <b data-motion-label aria-hidden="true">On</b></button>
+    <p class="concept">A design concept by MCHINE for La Beauté. Not the official website: booking, gift cards and courses open labeaute.ie. Photographs (Unsplash) and video loops (Pexels, cut and encoded by MCHINE) stand in for the salon's own work.</p>
+  </footer>
+
+  <!-- the dock: the action under the thumb (phones) -->
+  <nav class="dock" aria-label="Quick actions">
+    <a class="dock-main" data-dock-main href="https://labeaute.ie/booking-page/" target="_blank" rel="noopener"><span data-dock-label>Book an appointment</span><i aria-hidden="true">→</i></a>
+    <a class="dock-ico" href="https://wa.me/35315757494" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+    <a class="dock-ico" href="https://www.google.com/maps/search/?api=1&query=La%20Beaut%C3%A9%2C%2016a%20Chancery%20Lane%2C%20Dublin%20D08%20DX51" target="_blank" rel="noopener" aria-label="Directions"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
+  </nav>
+
+  <!-- the index: every scene as a swatch -->
+  <dialog class="panel index" id="index" aria-labelledby="index-title">
+    <div class="panel-inner">
+      <div class="ix-head">
+        <p class="meta" id="index-title">La Beauté · contents</p>
+        <button class="x" type="button" data-panel-close aria-label="Close the contents"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <ol class="ix-list">
+        <li style="--d:0"><a href="#home" data-goto="home"><span class="ix-n">01</span><i class="ix-sw" style="--sw:#f6f1ea"></i><span class="ix-t">La Beauté</span><span class="ix-s">Chancery Lane, Dublin 8</span></a></li>
+        <li style="--d:1"><a href="#nails" data-goto="nails"><span class="ix-n">02</span><i class="ix-sw" style="--sw:#6b0e1b"></i><span class="ix-t">Nails</span><span class="ix-s">Gel · Acrigel · BIAB · Toes</span></a></li>
+        <li style="--d:2"><a href="#lashes" data-goto="lashes"><span class="ix-n">03</span><i class="ix-sw" style="--sw:#151011"></i><span class="ix-t">Lashes</span><span class="ix-s">Extensions · Lift · Tint</span></a></li>
+        <li style="--d:3"><a href="#brows" data-goto="brows"><span class="ix-n">04</span><i class="ix-sw" style="--sw:#edd2cd"></i><span class="ix-t">Brows &amp; wax</span><span class="ix-s">Shape · Tint · Wax</span></a></li>
+        <li style="--d:4"><a href="#studio" data-goto="studio"><span class="ix-n">05</span><i class="ix-sw" style="--sw:#e3d2bf"></i><span class="ix-t">The studio</span><span class="ix-s">Since 2021 · 4.8 from 415 reviews</span></a></li>
+        <li style="--d:5"><a href="#gift" data-goto="gift"><span class="ix-n">06</span><i class="ix-sw" style="--sw:#20150f"></i><span class="ix-t">Gift cards</span><span class="ix-s">€25 to €200, by email</span></a></li>
+        <li style="--d:6"><a href="#academy" data-goto="academy"><span class="ix-n">07</span><i class="ix-sw" style="--sw:#efe7dd"></i><span class="ix-t">Academy</span><span class="ix-s">Courses</span></a></li>
+        <li style="--d:7"><a href="#visit" data-goto="visit"><span class="ix-n">08</span><i class="ix-sw" style="--sw:#4c111b"></i><span class="ix-t">Visit</span><span class="ix-s">Hours, directions, WhatsApp</span></a></li>
+      </ol>
+      <div class="ix-foot">
+        <a class="btn" href="https://labeaute.ie/booking-page/" target="_blank" rel="noopener">Book an appointment <i aria-hidden="true">→</i><span class="sr-only"> (opens labeaute.ie)</span></a>
+        <div class="ix-row">
+          <button class="toggle" type="button" data-motion-toggle aria-pressed="true">Motion <b data-motion-label aria-hidden="true">On</b></button>
+          <p class="ix-concept meta">Concept by MCHINE</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- sheets: the full menus -->
+  <dialog class="panel sheet" id="sheet-nails" data-sheet-id="nails" aria-labelledby="sheet-nails-title">
+    <div class="panel-inner">
+      <button class="x sh-close" type="button" data-panel-close aria-label="Close the nail menu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div class="sh-hero" data-vt-target>
+        <img data-src="https://images.unsplash.com/photo-1748163432725-454f46f68340?auto=format&fit=max&q=68&w=1400" alt="" decoding="async" style="--op: 50% 34%">
+      </div>
+      <div class="sh-body">
+        <p class="meta">Menu · 02</p>
+        <h2 class="sh-title" id="sheet-nails-title">The nail <em>menu</em></h2>
+        <p class="sh-note">Prices and times show when you choose a treatment on the booking page.</p>
+        <nav class="sh-cats" aria-label="Nail menu sections">
+          <a href="#n-gel">Gel</a><a href="#n-acrigel">Acrigel</a><a href="#n-biab">BIAB</a><a href="#n-toes">Toes</a><a href="#n-extras">Extras</a>
+        </nav>
+        <section class="sh-group" id="n-gel" aria-labelledby="n-gel-h">
+          <h3 id="n-gel-h">Gel <em>extensions</em></h3>
+          <p class="sh-desc">Glossy and flexible, each layer cured under a lamp so it is dry straight away. Usually lasts two to three weeks.</p>
+          <ul class="sh-list">
+            <li><span>Gel extension, full set</span><span>Full set</span></li>
+            <li><span>French gel extension, full set</span><span>Full set</span></li>
+            <li><span>Long gel extension, full set</span><span>Full set</span></li>
+            <li><span>Ombré extension, full set</span><span>Full set</span></li>
+            <li><span>Gel extension refills</span><span>Refill</span></li>
+            <li><span>French gel extension refills</span><span>Refill</span></li>
+            <li><span>Long gel extension refills</span><span>Refill</span></li>
+            <li><span>Ombré extension refills</span><span>Refill</span></li>
+            <li><span>Gel overlay</span><span>Overlay</span></li>
+            <li><span>Gel removal</span><span>Removal</span></li>
+          </ul>
+        </section>
+        <section class="sh-group" id="n-acrigel" aria-labelledby="n-acrigel-h">
+          <h3 id="n-acrigel-h">Acrigel <em>extensions</em></h3>
+          <p class="sh-desc">Strong and versatile in length and shape. A refill every two to three weeks keeps them looking new.</p>
+          <ul class="sh-list">
+            <li><span>Acrigel extension, full set</span><span>Full set</span></li>
+            <li><span>French acrigel extension, full set</span><span>Full set</span></li>
+            <li><span>Long acrigel extension, full set</span><span>Full set</span></li>
+            <li><span>Ombré extension, full set</span><span>Full set</span></li>
+            <li><span>Acrigel extension refills</span><span>Refill</span></li>
+            <li><span>French acrigel extension refills</span><span>Refill</span></li>
+            <li><span>Long acrigel extension refills</span><span>Refill</span></li>
+            <li><span>Ombré extension refills</span><span>Refill</span></li>
+            <li><span>Acrigel overlay</span><span>Overlay</span></li>
+            <li><span>Acrigel removal</span><span>Removal</span></li>
+          </ul>
+        </section>
+        <section class="sh-group" id="n-biab" aria-labelledby="n-biab-h">
+          <h3 id="n-biab-h">BIAB, <em>on your own nails</em></h3>
+          <p class="sh-desc">A builder gel that strengthens your natural nails.</p>
+          <ul class="sh-list">
+            <li><span>BIAB</span><span>Hands</span></li>
+            <li><span>BIAB French</span><span>Hands</span></li>
+            <li><span>BIAB ombré</span><span>Hands</span></li>
+            <li><span>BIAB removal</span><span>Removal</span></li>
+          </ul>
+        </section>
+        <section class="sh-group" id="n-toes" aria-labelledby="n-toes-h">
+          <h3 id="n-toes-h">Toes &amp; <em>pedicure</em></h3>
+          <ul class="sh-list">
+            <li><span>Gel polish toes</span><span>Toes</span></li>
+            <li><span>Spa pedicure</span><span>Pedicure</span></li>
+            <li><span>Mini pedicure</span><span>Pedicure</span></li>
+          </ul>
+        </section>
+        <section class="sh-group" id="n-extras" aria-labelledby="n-extras-h">
+          <h3 id="n-extras-h">Extras</h3>
+          <ul class="sh-list">
+            <li><span>Nail art</span><span>Add-on</span></li>
+            <li><span>Nail repair</span><span>Single nail</span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="sh-foot"><a class="btn" href="https://labeaute.ie/booking-page/" target="_blank" rel="noopener">Book your nails <i aria-hidden="true">→</i><span class="sr-only"> (opens labeaute.ie)</span></a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel sheet" id="sheet-lashes" data-sheet-id="lashes" aria-labelledby="sheet-lashes-title">
+    <div class="panel-inner">
+      <button class="x sh-close" type="button" data-panel-close aria-label="Close the lash menu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div class="sh-hero" data-vt-target>
+        <img data-src="https://images.unsplash.com/photo-1639629509821-c54cdd984227?auto=format&fit=max&q=68&w=1400" alt="" decoding="async" style="--op: 52% 50%">
+      </div>
+      <div class="sh-body">
+        <p class="meta">Menu · 03</p>
+        <h2 class="sh-title" id="sheet-lashes-title">The lash <em>menu</em></h2>
+        <p class="sh-note">Prices and times show when you choose a treatment on the booking page.</p>
+        <section class="sh-group" aria-labelledby="l-h">
+          <h3 id="l-h">Lashes</h3>
+          <ul class="sh-list">
+            <li><span>Eyelash extensions</span><span>Lash by lash</span></li>
+            <li><span>Eyelash lifting</span><span>Your own lashes</span></li>
+            <li><span>Eyelash tint</span><span>Your own lashes</span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="sh-foot"><a class="btn" href="https://labeaute.ie/booking-page/" target="_blank" rel="noopener">Book your lashes <i aria-hidden="true">→</i><span class="sr-only"> (opens labeaute.ie)</span></a></div>
+    </div>
+  </dialog>
+
+  <dialog class="panel sheet" id="sheet-brows" data-sheet-id="brows" aria-labelledby="sheet-brows-title">
+    <div class="panel-inner">
+      <button class="x sh-close" type="button" data-panel-close aria-label="Close brows and wax"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div class="sh-hero" data-vt-target>
+        <img data-src="https://images.unsplash.com/photo-1498843053639-170ff2122f35?auto=format&fit=max&q=68&w=1400" alt="" decoding="async" style="--op: 50% 36%">
+      </div>
+      <div class="sh-body">
+        <p class="meta">Menu · 04</p>
+        <h2 class="sh-title" id="sheet-brows-title">Brows &amp; <em>wax</em></h2>
+        <p class="sh-note">Prices and times show when you choose a treatment on the booking page.</p>
+        <section class="sh-group" aria-labelledby="b-h">
+          <h3 id="b-h">Brows</h3>
+          <ul class="sh-list">
+            <li><span>Eyebrow wax</span><span>Shape</span></li>
+            <li><span>Eyebrow tint</span><span>Define</span></li>
+          </ul>
+        </section>
+        <section class="sh-group" aria-labelledby="w-h">
+          <h3 id="w-h">Face <em>wax</em></h3>
+          <ul class="sh-list">
+            <li><span>Lip wax</span><span>Face</span></li>
+            <li><span>Chin wax</span><span>Face</span></li>
+            <li><span>Side face wax</span><span>Face</span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="sh-foot"><a class="btn" href="https://labeaute.ie/booking-page/" target="_blank" rel="noopener">Book brows or wax <i aria-hidden="true">→</i><span class="sr-only"> (opens labeaute.ie)</span></a></div>
+    </div>
+  </dialog>
+
+  <script src="engine/deck.js?v=0.4"></script>
+  <script src="engine/kit.js?v=0.4"></script>
+  <script src="site/labeaute.js?v=0.4"></script>
+</body>
+</html>

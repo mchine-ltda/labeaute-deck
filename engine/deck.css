@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Machine Deck · engine styles (prototype 0.1, 29 Nov 2026)
+
+   The physics of the deck, the same for every site built on it:
+   cards that stick under the bar and cover one another as you scroll,
+   the spines left by the cards underneath, the peek of the next scene,
+   the dock, the index and the sheets. Nothing here knows the brand:
+   colours, type and the scenes' compositions live in the site's own CSS.
+
+   A card's states are set by engine/deck.js:
+     data-state = upcoming | active | covered | buried
+     data-in    = the card has been reached (its entrance has played)
+     --depth    = how far it sits under the cards above it (0..4)
+   ========================================================================== */
+
+:root {
+  --bar: 54px;
+  --gutter: 8px;
+  --gap: 8px;
+  --step: 6px;            /* the spine each covered card leaves */
+  --n: 8;                 /* number of cards, set by deck.js */
+  --peek: 30px;           /* how much of the next card shows */
+  --dock-h: 58px;
+  --dock-space: calc(var(--dock-h) + 20px + env(safe-area-inset-bottom, 0px));
+  --radius: 22px;
+  --spines: calc((var(--n) - 1) * var(--step));
+  --scene-h: max(420px, calc(100svh - var(--bar) - var(--spines) - var(--peek) - var(--dock-space) - var(--gap)));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (min-width: 900px) {
+  :root {
+    --bar: 66px;
+    --gutter: 14px;
+    --gap: 14px;
+    --step: 9px;
+    --peek: 40px;
+    --radius: 30px;
+    --dock-space: 18px;
+  }
+}
+
+html {
+  scrollbar-gutter: stable;
+  /* keep whatever has focus clear of the bar, the spines and the dock */
+  scroll-padding-top: calc(var(--bar) + var(--spines) + 12px);
+  scroll-padding-bottom: calc(var(--dock-space) + 12px);
+}
+html.panel-open { overflow: hidden; }
+
+/* ---------- the bar ---------- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--bar);
+  padding: 0 calc(var(--gutter) + 8px);
+}
+
+/* ---------- the deck ---------- */
+.deck {
+  position: relative;
+  padding: var(--gap) var(--gutter) 0;
+}
+.deck-mark { display: block; height: 0; }
+
+.card {
+  position: sticky;
+  top: calc(var(--bar) + var(--i, 0) * var(--step));
+  height: var(--scene-h);
+  margin-bottom: var(--gap);
+  border-radius: var(--radius);
+  overflow: clip;
+  isolation: isolate;
+  background: var(--c-bg);
+  color: var(--c-fg);
+  container: scene / size;
+  transform-origin: 50% 0;
+  /* the cards underneath step back as the next one arrives */
+  transform: scale(calc(1 - min(var(--depth, 0), 4) * 0.028));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 -16px 34px -20px rgb(28 14 10 / 0.5);
+}
+.card[data-state="active"],
+.card[data-state="covered"] { will-change: transform; }
+
+/* covered cards dim a little, so the one on top reads as nearer */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  border-radius: inherit;
+  background: rgb(20 10 8);
+  opacity: calc(min(var(--depth, 0), 1) * 0.24);
+}
+
+/* the scene fills the card; when its content can't fit (big text, zoom),
+   deck.js switches the card to flow: it grows and sticks by its bottom edge */
+.scene {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100%;
+}
+.card.is-flow { height: auto; min-height: var(--scene-h); container-type: inline-size; }
+
+/* the label at the top of every card: what shows in the peek */
+.card-tab {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--peek);
+  padding: 0 18px;
+  pointer-events: none;
+}
+.card-tab > * { pointer-events: auto; }
+
+/* landscape phones: too short for scenes, so the deck lies flat */
+@media (max-height: 520px) and (orientation: landscape) {
+  .card {
+    position: relative;
+    top: auto !important;
+    height: auto;
+    min-height: 0;
+    container-type: inline-size;
+    transform: none;
+  }
+  .card::after { display: none; }
+}
+
+/* ---------- motion lifecycle ----------
+   .rise / .reveal  entrance: plays once, when the card is reached
+   .amb             ambient: runs only while its card is the active one */
+/* hidden before a card is reached; `js` is set in the head before first paint.
+   If the engine never runs, a failsafe shows everything after 2.5 s. */
+.js .card:not([data-in]) .rise { opacity: 0; transform: translateY(18px); animation: deck-failsafe 0s linear 2.5s forwards; }
+.js .card:not([data-in]) .reveal { opacity: 0; clip-path: inset(10% 8% 10% 8% round 24px); animation: deck-failsafe 0s linear 2.5s forwards; }
+@keyframes deck-failsafe { to { opacity: 1; transform: none; clip-path: none; } }
+.deck-ready .card:not([data-in]) .rise,
+.deck-ready .card:not([data-in]) .reveal { animation: none; }
+.card[data-in] .rise {
+  animation: deck-rise 0.95s var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 80ms);
+}
+.card[data-in] .reveal { animation: deck-reveal 1.25s var(--ease) both; }
+@keyframes deck-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes deck-reveal { from { opacity: 0; clip-path: inset(10% 8% 10% 8% round 24px); } }
+
+.deck-ready .card:not([data-state="active"]) .amb,
+.deck-ready .card:not([data-state="active"]) .amb::before,
+.deck-ready .card:not([data-state="active"]) .amb::after,
+.deck-ready .card:not([data-state="active"]) .amb > * { animation-play-state: paused; }
+
+/* motion off (the visitor's choice, or the system's reduced motion):
+   nothing moves on its own, everything is in its final place */
+html.motion-off .rise,
+html.motion-off .reveal,
+html.motion-off .amb,
+html.motion-off .amb::before,
+html.motion-off .amb::after,
+html.motion-off .amb > * { animation: none !important; }
+html.motion-off .card { transform: none; }
+html.motion-off .card .rise,
+html.motion-off .card .reveal { opacity: 1; transform: none; clip-path: none; }
+
+/* a scene's video fades in over its photograph once it is really playing,
+   and the photograph shows again whenever the video is let go */
+.card video[data-src-sm],
+.card video[data-src-lg] { opacity: 0; transition: opacity 0.9s var(--ease); }
+.card video.is-playing { opacity: 1; }
+html.motion-off .card video { display: none; }
+
+/* ---------- the dock (phones): the action is always under the thumb ---------- */
+.dock {
+  position: fixed;
+  z-index: 60;
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 6px;
+  height: var(--dock-h);
+  padding: 6px;
+  border-radius: 999px;
+}
+.dock-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 6px 0 20px;
+  border-radius: 999px;
+}
+.dock-main span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  border-radius: 50%;
+}
+.dock-ico svg { width: 20px; height: 20px; }
+@media (min-width: 900px) { .dock { display: none; } }
+
+/* ---------- panels: the index and the sheets ---------- */
+dialog.panel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: hidden;
+}
+dialog.panel::backdrop { background: rgb(22 12 10 / 0.55); }
+.panel-inner {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet .panel-inner {
+  top: 10px;
+  border-radius: 26px 26px 0 0;
+}
+@media (min-width: 900px) {
+  .sheet .panel-inner {
+    inset: 22px max(22px, calc((100vw - 1180px) / 2));
+    border-radius: 30px;
+  }
+}
+dialog.panel[open] .panel-inner { animation: panel-up 0.6s var(--ease) both; }
+dialog.panel.index[open] .panel-inner { animation-name: panel-down; }
+dialog.panel.is-closing .panel-inner { animation: panel-out 0.32s var(--ease-io) both; }
+@keyframes panel-up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes panel-down { from { transform: translateY(-24px); opacity: 0; } }
+@keyframes panel-out { to { transform: translateY(30px); opacity: 0; } }
+html.motion-off dialog.panel .panel-inner { animation: none !important; }
+
+/* the photo that travels from the card into the sheet */
+::view-transition-group(deck-photo) { animation-duration: 0.6s; animation-timing-function: var(--ease); }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transform: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

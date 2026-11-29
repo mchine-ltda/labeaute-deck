@@ -1,0 +1,5 @@
+# stock originals: large, re-downloadable; the encoded loops in media/ are what the site uses
+media/_source/
+# local preview config
+.claude/
+__pycache__/
